@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Allow: /landing
+Allow: /login
+Allow: /signup
+
+# Block test and debug pages
+Disallow: /test*
+Disallow: /debug*
+Disallow: /diagnose
+Disallow: /simple-test
+Disallow: /manual-user-creation
+
+# Block API endpoints from indexing
+Disallow: /api/
+
+Sitemap: https://www.querycreek.com/sitemap.xml

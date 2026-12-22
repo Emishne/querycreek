@@ -1,0 +1,213 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Layout constants */
+  --navbar-height: 64px;
+  --content-min-height: calc(100vh - var(--navbar-height));
+  --radius: 0.625rem;
+
+  /* QueryCreek Light Mode Colors */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.12 0.01 240);  /* #121617 Onyx */
+  
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0.01 240);
+  
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.12 0.01 240);
+  
+  /* Primary: Muted Teal #79ADA0 */
+  --primary: oklch(0.68 0.06 175);
+  --primary-foreground: oklch(1 0 0);
+  
+  /* Gold accent for CTAs #D59E55 */
+  --gold: oklch(0.73 0.12 75);
+  --gold-foreground: oklch(0.12 0.01 240);
+  
+  /* Dark Teal for genre tags #133D48 */
+  --dark-teal: oklch(0.28 0.05 200);
+  
+  --secondary: oklch(0.97 0.01 175);
+  --secondary-foreground: oklch(0.12 0.01 240);
+  
+  --muted: oklch(0.97 0.01 175);
+  --muted-foreground: oklch(0.45 0 0);
+  
+  --accent: oklch(0.97 0.01 175);
+  --accent-foreground: oklch(0.12 0.01 240);
+  
+  --destructive: oklch(0.577 0.245 27.325);
+  
+  /* Borders with teal tint */
+  --border: oklch(0.90 0.01 175);
+  --input: oklch(0.90 0.01 175);
+  --ring: oklch(0.68 0.06 175);  /* Match primary teal */
+  
+  /* Chart colors */
+  --chart-1: oklch(0.68 0.06 175);  /* Teal */
+  --chart-2: oklch(0.73 0.12 75);   /* Gold */
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  
+  /* Sidebar */
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.12 0.01 240);
+  --sidebar-primary: oklch(0.12 0.01 240);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0.01 175);
+  --sidebar-accent-foreground: oklch(0.12 0.01 240);
+  --sidebar-border: oklch(0.90 0.01 175);
+  --sidebar-ring: oklch(0.68 0.06 175);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Custom spacing for layout */
+  --spacing-navbar: var(--navbar-height);
+
+  /* Custom min-height utilities */
+  --min-height-content: var(--content-min-height);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-dark-teal: var(--dark-teal);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+.dark {
+  /* QueryCreek Dark Mode Colors */
+  /* Background: Onyx #121617 */
+  --background: oklch(0.12 0.01 240);
+  --foreground: oklch(0.985 0 0);
+  
+  /* Card: Carbon Black #202425 */
+  --card: oklch(0.16 0.01 240);
+  --card-foreground: oklch(0.985 0 0);
+  
+  --popover: oklch(0.16 0.01 240);
+  --popover-foreground: oklch(0.985 0 0);
+  
+  /* Primary: Muted Teal #79ADA0 */
+  --primary: oklch(0.68 0.06 175);
+  --primary-foreground: oklch(0.12 0.01 240);
+  
+  /* Gold accent #D59E55 */
+  --gold: oklch(0.73 0.12 75);
+  --gold-foreground: oklch(0.12 0.01 240);
+  
+  /* Dark Teal #133D48 */
+  --dark-teal: oklch(0.28 0.05 200);
+  
+  --secondary: oklch(0.22 0.01 240);
+  --secondary-foreground: oklch(0.985 0 0);
+  
+  --muted: oklch(0.22 0.01 240);
+  --muted-foreground: oklch(0.65 0 0);  /* #9ca3af */
+  
+  --accent: oklch(0.22 0.01 240);
+  --accent-foreground: oklch(0.985 0 0);
+  
+  --destructive: oklch(0.704 0.191 22.216);
+  
+  /* Borders with teal at 20% opacity effect */
+  --border: oklch(0.68 0.06 175 / 20%);
+  --input: oklch(0.68 0.06 175 / 30%);
+  --ring: oklch(0.68 0.06 175);  /* Match primary teal */
+  
+  /* Chart colors */
+  --chart-1: oklch(0.68 0.06 175);  /* Teal */
+  --chart-2: oklch(0.73 0.12 75);   /* Gold */
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  
+  /* Sidebar */
+  --sidebar: oklch(0.16 0.01 240);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.68 0.06 175);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.22 0.01 240);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.68 0.06 175 / 20%);
+  --sidebar-ring: oklch(0.45 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button {
+    margin: 0;
+  }
+}
+
+/* QueryCreek Custom Utility Classes */
+@layer utilities {
+  /* Gold button styling */
+  .btn-gold {
+    @apply bg-gold text-gold-foreground hover:opacity-90;
+  }
+  
+  /* Teal accent styling */
+  .text-teal {
+    color: var(--primary);
+  }
+  
+  /* Genre tag styling */
+  .genre-tag {
+    background-color: var(--dark-teal);
+    color: var(--primary);
+  }
+  
+  /* Featured border */
+  .border-featured {
+    border-color: var(--gold);
+  }
+  
+  /* Hero gradient for landing page */
+  .hero-gradient {
+    background: linear-gradient(to bottom right, oklch(0.12 0.01 240), oklch(0.28 0.05 200));
+  }
+}
