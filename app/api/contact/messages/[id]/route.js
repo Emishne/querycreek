@@ -38,13 +38,16 @@ export async function PATCH(request, { params }) {
       );
     }
 
-    const messageId = params.id;
-    const body = await request.json();
+    const { id: messageId } = await params;
+    const { is_read = true, admin_notes } = await request.json();
 
-    // Mark as read
+    // Only these two fields can be changed
+    const updates = { is_read: is_read === true };
+    if (typeof admin_notes === 'string') updates.admin_notes = admin_notes;
+
     const { data, error } = await supabase
       .from('contact_messages')
-      .update({ is_read: true, ...body })
+      .update(updates)
       .eq('id', messageId)
       .select()
       .single();
@@ -92,7 +95,7 @@ export async function DELETE(request, { params }) {
       );
     }
 
-    const messageId = params.id;
+    const { id: messageId } = await params;
 
     const { error } = await supabase
       .from('contact_messages')

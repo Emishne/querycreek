@@ -14,7 +14,7 @@ export async function PATCH(request, { params }) {
       );
     }
 
-    const notificationId = params.id;
+    const { id: notificationId } = await params;
 
     // Mark as read
     const { data, error } = await supabase
@@ -45,7 +45,7 @@ export async function DELETE(request, { params }) {
       );
     }
 
-    const notificationId = params.id;
+    const { id: notificationId } = await params;
 
     const { error } = await supabase
       .from('notifications')

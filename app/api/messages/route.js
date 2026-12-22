@@ -1,6 +1,6 @@
 import { messageService } from '@/lib/api/services/messages';
 import { authService } from '@/lib/api/services/auth';
-import { successResponse, errorResponse, unauthorizedError, validationError } from '@/lib/api/utils/response';
+import { parseBoundedInt, successResponse, errorResponse, unauthorizedError, validationError } from '@/lib/api/utils/response';
 
 export async function GET(request) {
   try {
@@ -11,7 +11,7 @@ export async function GET(request) {
 
     const { searchParams } = new URL(request.url);
     const type = searchParams.get('type') || 'inbox';
-    const limit = parseInt(searchParams.get('limit') || '50');
+    const limit = parseBoundedInt(searchParams.get('limit'), 50, 1, 1000);
 
     const messages = type === 'sent' 
       ? await messageService.getSent(user.id, limit)

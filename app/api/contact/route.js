@@ -24,6 +24,10 @@ export async function POST(request) {
       return validationError('Invalid email format');
     }
 
+    if (String(message).length > 10000 || String(subject).length > 255) {
+      return validationError('Your subject or message is too long');
+    }
+
     // Store the contact message in the database
     const supabase = await createClient();
     const { data, error } = await supabase

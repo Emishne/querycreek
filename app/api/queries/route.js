@@ -1,6 +1,8 @@
 import { queryService } from '@/lib/api/services/queries';
 import { authService } from '@/lib/api/services/auth';
-import { successResponse, errorResponse, unauthorizedError, validationError } from '@/lib/api/utils/response';
+import { parseBoundedInt, successResponse, errorResponse, unauthorizedError, validationError } from '@/lib/api/utils/response';
+
+const SORTABLE_COLUMNS = ['created_at', 'date_queried', 'date_responded', 'agent_name', 'genre', 'response_type'];
 
 export async function GET(request) {
   try {
@@ -12,10 +14,10 @@ export async function GET(request) {
       agentName: searchParams.get('agentName'),
       userId: searchParams.get('userId'),
       ageCategory: searchParams.get('ageCategory'),
-      sortBy: searchParams.get('sortBy') || 'created_at',
+      sortBy: SORTABLE_COLUMNS.includes(searchParams.get('sortBy')) ? searchParams.get('sortBy') : 'created_at',
       sortOrder: searchParams.get('sortOrder') || 'desc',
-      limit: parseInt(searchParams.get('limit') || '50'),
-      offset: parseInt(searchParams.get('offset') || '0'),
+      limit: parseBoundedInt(searchParams.get('limit'), 50, 1, 100),
+      offset: parseBoundedInt(searchParams.get('offset'), 0, 0, 1000000),
     };
 
     // Remove null/undefined filters

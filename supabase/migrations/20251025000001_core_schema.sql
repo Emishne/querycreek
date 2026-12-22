@@ -192,10 +192,4 @@ END $$;
 -- SAMPLE DATA: Agents
 -- ============================================================
 
-INSERT INTO agents (name, agency) VALUES 
-  ('Krista Van Dolzer', 'Pippin Properties'),
-  ('Kristin Terrette', 'Prospect Agency'),
-  ('Kristy Cambron', 'Hartline Literary Agency'),
-  ('Kristin Nelson', 'Nelson Literary Agency'),
-  ('Krista Goon', 'BookEnds Literary Agency')
-ON CONFLICT DO NOTHING;
+-- Sample agents are loaded from seed.sql (fictional names)

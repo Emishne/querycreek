@@ -1,6 +1,6 @@
 import { userService } from '@/lib/api/services/users';
 import { authService } from '@/lib/api/services/auth';
-import { successResponse, errorResponse, unauthorizedError } from '@/lib/api/utils/response';
+import { successResponse, errorResponse, unauthorizedError, validationError } from '@/lib/api/utils/response';
 
 export async function GET() {
   try {
@@ -25,11 +25,12 @@ export async function PATCH(request) {
 
     const updates = await request.json();
     
-    // SECURITY: Remove protected fields that users cannot modify
-    // is_admin can only be set via service_role (Supabase dashboard/server-side)
-    const { is_admin, id, user_id, created_at, ...allowedUpdates } = updates;
+    // SECURITY: Username is the only profile field users can change
+    if (typeof updates.username !== 'string' || !updates.username.trim()) {
+      return validationError('Username is required');
+    }
     
-    const result = await userService.updateProfile(user.id, allowedUpdates);
+    const result = await userService.updateProfile(user.id, { username: updates.username });
     
     return successResponse({ ...result, email: user.email });
   } catch (error) {

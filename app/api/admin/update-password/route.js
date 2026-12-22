@@ -89,7 +89,7 @@ export async function POST(request) {
     }
 
     // Use Supabase Admin API to update the user's password
-    const { data, error } = await supabaseAdmin.auth.admin.updateUserById(
+    const { error } = await supabaseAdmin.auth.admin.updateUserById(
       userId,
       { password: newPassword }
     );
@@ -106,8 +106,7 @@ export async function POST(request) {
     
     return Response.json({ 
       success: true, 
-      message: 'Password updated successfully',
-      data 
+      message: 'Password updated successfully'
     });
 
   } catch (error) {
